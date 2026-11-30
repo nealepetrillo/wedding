@@ -7,11 +7,21 @@
  *
  * Deployed as a web app: "Execute as: Me", "Who has access: Anyone".
  *
- * Script properties (Project Settings -> Script properties):
+ * Uploads follow a schedule: closed before OPENS_AT, open until CLOSES_AT.
+ *
+ * Script properties (Project Settings -> Script properties), all optional
+ * except FOLDER_ID:
  *   FOLDER_ID     Drive folder that receives uploads. Created by setup().
- *   UPLOADS_OPEN  "false" turns uploads off without redeploying. Default: on.
+ *   OPENS_AT      When uploads open (ISO 8601). Default: DEFAULT_OPENS_AT.
+ *   CLOSES_AT     When uploads close (ISO 8601). Default: DEFAULT_CLOSES_AT.
+ *   UPLOADS_OPEN  Manual override: "true" forces open (e.g. for testing),
+ *                 "false" forces closed. Delete it to follow the schedule.
  *   MAX_MB        Largest file accepted, in MB. Default: 2048.
  */
+
+// 48 hours before the 11:00 AM ceremony, open for one week (both EDT).
+const DEFAULT_OPENS_AT = '2027-10-27T11:00:00-04:00';
+const DEFAULT_CLOSES_AT = '2027-11-03T11:00:00-04:00';
 
 const DRIVE_UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
 
@@ -30,7 +40,8 @@ function setup() {
 
 /** Health check, used by the page to see whether uploads are open. */
 function doGet() {
-  return json_({ ok: true, open: uploadsOpen_() });
+  const state = uploadState_();
+  return json_({ ok: true, open: state === 'open', state: state, opensAt: opensAt_().toISOString() });
 }
 
 function doPost(e) {
@@ -51,7 +62,9 @@ function doPost(e) {
 
 /** Opens a resumable upload session in the guest's subfolder. */
 function start_(req) {
-  if (!uploadsOpen_()) fail_('Photo uploads are closed.', false, true);
+  const state = uploadState_();
+  if (state === 'before') fail_('Photo sharing isn\'t open yet.', false, true);
+  if (state === 'closed') fail_('Photo sharing is closed.', false, true);
 
   const size = Number(req.size);
   if (!(size > 0)) fail_('That file looks empty.', false, true);
@@ -183,8 +196,25 @@ function folderId_() {
   return id;
 }
 
-function uploadsOpen_() {
-  return PropertiesService.getScriptProperties().getProperty('UPLOADS_OPEN') !== 'false';
+/** 'before' | 'open' | 'closed', from the override or the schedule. */
+function uploadState_() {
+  const override = PropertiesService.getScriptProperties().getProperty('UPLOADS_OPEN');
+  if (override === 'true') return 'open';
+  if (override === 'false') return 'closed';
+  const now = new Date();
+  if (now < opensAt_()) return 'before';
+  if (now >= closesAt_()) return 'closed';
+  return 'open';
+}
+
+function opensAt_() { return dateProp_('OPENS_AT', DEFAULT_OPENS_AT); }
+function closesAt_() { return dateProp_('CLOSES_AT', DEFAULT_CLOSES_AT); }
+
+function dateProp_(name, fallback) {
+  const raw = PropertiesService.getScriptProperties().getProperty(name);
+  const d = new Date(raw || fallback);
+  if (isNaN(d.getTime())) throw new Error(name + ' is not a valid date: ' + raw);
+  return d;
 }
 
 function maxBytes_() {

@@ -49,19 +49,25 @@ Secrets only and never commit it.
 
 ## Day-to-day controls
 
-In **Project Settings → Script properties** (no redeploy needed):
+Uploads open and close on a schedule: they open at 11:00 AM on Wednesday,
+October 27, 2027 (48 hours before the ceremony) and close one week later, at
+11:00 AM on Wednesday, November 3. Before that the page says when sharing
+opens; after it, the page thanks guests. Nothing to remember on the day.
 
-| Property       | Effect                                                      |
-| -------------- | ----------------------------------------------------------- |
-| `UPLOADS_OPEN` | Set to `false` to close uploads; the page says so.          |
-| `MAX_MB`       | Largest file accepted, in MB (default 2048).                |
-| `FOLDER_ID`    | Destination folder (set by `setup()`).                      |
+Adjust in **Project Settings → Script properties** (no redeploy needed):
+
+| Property       | Effect                                                              |
+| -------------- | ------------------------------------------------------------------- |
+| `OPENS_AT`     | When uploads open, e.g. `2027-10-27T11:00:00-04:00`.                |
+| `CLOSES_AT`    | When uploads close, e.g. `2027-11-03T11:00:00-04:00`.               |
+| `UPLOADS_OPEN` | Override: `true` forces open (testing), `false` forces closed. Delete it to follow the schedule. |
+| `MAX_MB`       | Largest file accepted, in MB (default 2048).                        |
+| `FOLDER_ID`    | Destination folder (set by `setup()`).                              |
 
 ## Limits worth knowing
 
 - Uploads count against your Drive storage (15 GB free).
 - Apps Script consumer quotas allow about 20,000 URL fetches a day. That's one
   per 4 MB chunk, which comes to roughly 80 GB a day, far beyond a wedding.
-- The upload URL is public. Anyone who has it can upload, but nobody can see,
-  list, or download what's in the folder. Close uploads a few weeks after the
-  wedding with `UPLOADS_OPEN=false`.
+- The upload URL is public. Anyone who has it can upload while uploads are
+  open, but nobody can see, list, or download what's in the folder.

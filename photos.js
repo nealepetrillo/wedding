@@ -32,7 +32,17 @@
 
   fetch(UPLOAD_URL)
     .then((r) => r.json())
-    .then((res) => { if (res && res.open === false) closeUploads('Photo sharing is closed. Thank you for everything you shared!'); })
+    .then((res) => {
+      if (!res || res.open !== false) return;
+      if (res.state === 'before') {
+        const day = res.opensAt
+          ? new Date(res.opensAt).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' })
+          : 'the week of the wedding';
+        closeUploads('Photo sharing opens on ' + day + '. Check back then!');
+      } else {
+        closeUploads('Photo sharing is closed. Thank you for everything you shared!');
+      }
+    })
     .catch(() => { /* assume open; uploads will report problems themselves */ });
 
   input.addEventListener('change', () => {
