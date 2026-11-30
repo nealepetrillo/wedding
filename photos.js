@@ -4,7 +4,7 @@
   'use strict';
 
   // The Apps Script web app URL (ends in /exec). Leave empty to show "not open yet".
-  const UPLOAD_URL = '';
+  const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbyiQ0FaIQe6KX4krT1PGXrF_C6Ekuyel1bH_Vq_QYKoVH1C2XWISfaXctnTt70N1H3e/exec';
 
   const CHUNK_BYTES = 4 * 1024 * 1024; // Drive requires a multiple of 256 KiB
   const MAX_FAILURES = 6;              // per chunk, with backoff between tries
