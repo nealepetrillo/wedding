@@ -172,9 +172,20 @@ footer p { margin: 0; }
 /* Photo upload page (photos.html) */
 .photos-page { min-height: 100vh; display: flex; flex-direction: column; }
 .photos-page main { flex: 1; }
-.upload { text-align: center; padding-top: 2.5rem; }
-.upload-florals { width: min(240px, 55vw); margin: 0 auto 1rem; }
-.upload-names { font-size: 2.2rem; font-weight: 500; line-height: 1.1; margin: 0 auto 1.2rem; }
+.hero.hero-compact {
+  --fw: min(26vw, 300px);
+  --base: min(3.4vw, 22px);
+  height: auto; min-height: 0;
+  padding: calc(var(--fw) * .32) 1.2rem calc(var(--fw) * .3);
+}
+.hero-compact h1 { margin-bottom: 0; }
+.share-of { margin-bottom: .9em !important; }
+.share-caps { font-family: var(--sans); font-weight: 500; font-size: .72em; letter-spacing: .3em; text-transform: uppercase; }
+.share-word { font-style: italic; font-size: 1.05em; }
+@media (max-aspect-ratio: 1/1) {
+  .hero.hero-compact { --fw: min(50vw, 260px); --base: min(4.6vw, 22px); padding: calc(var(--fw) * .6) 1rem calc(var(--fw) * .56); }
+}
+.upload { text-align: center; padding-top: 3rem; }
 .upload-card {
   max-width: 460px; margin: 0 auto 2rem; padding: 1.8rem 1.6rem;
   background: var(--white); border: 1px solid rgba(109, 2, 29, .3);
