@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Share Your Photos · Neale &amp; Sabrina</title>
+  <meta name="description" content="Share your photos and videos from Neale and Sabrina's wedding.">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="photos-page">
+
+  <nav class="nav">
+    <a href="./">Wedding Details</a>
+  </nav>
+
+  <main>
+    <section class="upload">
+      <img class="upload-florals" src="images/florals-tl.webp" alt="" aria-hidden="true">
+      <p class="upload-names">Neale &amp; Sabrina</p>
+      <h2>Share Your Photos</h2>
+      <div class="rule"></div>
+      <p class="lede">We'd love to see the day through your eyes. Add as many photos and videos as you like; they come straight to us.</p>
+
+      <form id="upload-form" class="upload-card" onsubmit="return false">
+        <label for="guest" class="small-head">Your name <span class="optional">(optional)</span></label>
+        <input id="guest" type="text" autocomplete="name" maxlength="80" placeholder="So we know who to thank">
+
+        <input id="files" class="visually-hidden" type="file" accept="image/*,video/*" multiple>
+        <label id="pick" for="files" class="button pick">Choose photos &amp; videos</label>
+
+        <p id="status" class="note upload-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <ul id="queue" class="queue" aria-label="Uploads"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Neale Petrillo &amp; Sabrina Jacobs · 10.29.2027 · Aurora, New York</p>
+  </footer>
+
+  <script src="photos.js" defer></script>
+</body>
+</html>
